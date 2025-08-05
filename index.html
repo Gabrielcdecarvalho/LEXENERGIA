@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexenergia - A Energia que Transforma Vidas e Contas de Luz!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4A6FA5; /* Azul mais escuro */
+            --primary-dark: #3A5A8A;
+            --secondary: #FF9F1C; /* Laranja vibrante */
+            --accent: #2EC4B6; /* Verde-água */
+            --dark: #2D3142;
+            --light: #F8F9FA;
+            --gray: #6C757D;
+            --success: #28A745;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7ff;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #FFB347);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 159, 28, 0.6);
+        }
+        
+        .btn-secondary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+        
+        .btn-lg {
+            padding: 18px 40px;
+            font-size: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234A6FA5" opacity="0.05"/></svg>');
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+        
+        /* Pain Points Section */
+        .pain-points {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--primary);
+            font-size: 2.5rem;
+        }
+        
+        .pain-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .pain-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            padding: 40px;
+            max-width: 350px;
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .pain-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pain-card i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .pain-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Solution Section */
+        .solution {
+            background: linear-gradient(to bottom right, var(--primary), var(--primary-dark));
+            color: white;
+        }
+        
+        .solution .section-title {
+            color: white;
+        }
+        
+        .benefits {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 350px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .benefit-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .visual-content {
+            max-width: 800px; /* Aumentado para melhor leitura do texto */
+            margin: 0 auto;
+            text-align: center; /* Centraliza o texto dentro do visual-content */
+        }
+        
+        .visual-content h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .video-wrapper {
+            width: 100%;
+            max-width: 480px; /* Diminuído para 480px */
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease; /* Adicionado efeito de hover */
+        }
+
+        .video-wrapper:hover {
+            transform: scale(1.02); /* Leve aumento no hover */
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        /* Guarantee Section */
+        .guarantee {
+            background: linear-gradient(to right, var(--accent), #3BD6C8);
+            color: white;
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .guarantee-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .guarantee-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .guarantee p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        /* Exit Popup */
+        .exit-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .close-popup {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .visual-proof {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .video-wrapper {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">Lex<span>energia</span></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>A Energia que Transforma Vidas e Contas de Luz! ⚡💡</h1>
+                <p>Você já parou para pensar em quanto a conta de energia elétrica consome do seu orçamento? 😥 No Brasil, 80% das famílias sofrem com contas altas e inacessíveis, e a Lexenergia chegou para mudar essa realidade!</p>
+                <a href="https://lexenergia.app.link/MPGDN8C" class="btn btn-primary btn-lg">Quero ser um revendedor Lexenergia!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pain Points Section -->
+    <section class="pain-points" id="problems">
+        <div class="container">
+            <h2 class="section-title">Entenda como a Lexenergia muda o jogo:</h2>
+            
+            <div class="pain-cards">
+                <div class="pain-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Contas Altas e Inacessíveis</h3>
+                    <p>80% das famílias brasileiras sofrem com contas de energia que pesam no orçamento. A Lexenergia oferece uma solução real e acessível.</p>
+                </div>
+                
+                <div class="pain-card">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Economia Real na Conta de Luz</h3>
+                    <p>Imagine ter em suas mãos a chave para economizar de 5% a 40% na conta de luz dos seus clientes, sem burocracia!</p>
+                </div>
+                
+                <div class="pain-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Impacto Social e Lucratividade</h3>
+                    <p>Transforme a vida de milhares de brasileiros, gerando economia e construindo um negócio lucrativo e sustentável para você.</p>
+                </div>
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="https://lexenergia.app.link/MPGDN8C" class="btn btn-primary btn-lg">SIM! QUERO MUDAR MINHA VIDA COM A LEXENERGIA!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution" id="solution">
+        <div class="container">
+            <h2 class="section-title">Um Modelo de Negócios Híbrido: Simples, Revolucionário e Lucrativo!</h2>
+            
+            <div class="benefits">
+                <div class="benefit-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Seu Celular, Sua Liberdade</h3>
+                    <p>Apenas com um aplicativo no seu celular, você conecta pessoas a uma energia mais barata e construa sua independência financeira. **Com pouco você pode mudar de vida!**</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Ganhos Vitalícios e Hereditários</h3>
+                    <p>Uma única indicação pode gerar **R$1.750,00 por muitos e muitos anos**, sem precisar vender nada! Sim, você ouviu bem: **vitalícia e hereditária!**</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <i class="fas fa-share-alt"></i>
+                    <h3>Compartilhe e Descanse</h3>
+                    <p>Troque horas de trabalho por comissões que te dão mais tempo para sua família e para você. **Trabalhe por comissão e ganhe horas de descanso!**</p>
+                </div>
+            </div>
+            
+            <div class="visual-content">
+                <h3>Veja como funciona na prática e os ganhos reais:</h3>
+                <p>Este vídeo é uma **demonstração de ganhos reais**! Descubra como um investimento de apenas **R$100 reais** pode se transformar em **R$145 mil no primeiro mês**, e gerar **R$1.750,00 por muitos e muitos anos** com uma única indicação. Assista para entender o potencial da Lexenergia e faça o download do nosso material exclusivo.</p>
+            </div>
+
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="video1.mp4" type="video/mp4">
+                        Seu navegador não suporta a tag de vídeo.
+                    </video>
+                </div>
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="video2.mp4" type="video/mp4">
+                        Seu navegador não suporta a tag de vídeo.
+                    </video>
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a href="documento_lexenergia.pdf" download class="btn btn-primary btn-lg">Baixar Material Exclusivo (PDF)</a>
+            </div>
+            <div class="text-center" style="margin-top: 50px;">
+                <a href="https://lexenergia.app.link/MPGDN8C" class="btn btn-primary btn-lg">QUERO ME TORNAR UM REVENDEDOR AGORA!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee" id="guarantee">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h2>Construa Sua Liberdade Financeira Agora Mesmo!</h2>
+                <p>Eu já estou fazendo parte dessa revolução e estou buscando pessoas que queiram fazer o mesmo.</p>
+                <p>Com um **pequeno investimento**, você pode mudar de vida e fazer parte de um negócio lucrativo e de crescimento ilimitado! Não perca essa oportunidade única!</p>
+                <a href="https://lexenergia.app.link/MPGDN8C" class="btn btn-secondary btn-lg">Clique aqui para ter acesso ao aplicativo e começar!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2025 Lexenergia. Todos os direitos reservados.</p>
+                <div class="footer-links">
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Contato</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Exit Popup -->
+    <div class="exit-popup" id="exitPopup">
+        <div class="popup-content">
+            <span class="close-popup" id="closePopup">&times;</span>
+            <h2>Não perca essa chance de transformar sua vida e sua conta bancária!</h2>
+            <p>Estamos te dando a oportunidade de fazer parte dessa revolução energética com um **investimento inicial mínimo** e um potencial de **ganhos ilimitados**.</p>
+            
+            <p><strong>Bônus Extra:</strong> Acesso exclusivo a treinamentos e materiais de apoio para você começar com o pé direito e alcançar sua liberdade financeira!</p>
+            
+            <a href="https://lexenergia.app.link/MPGDN8C" class="btn btn-primary btn-lg">SIM, QUERO SER UM REVENDEDOR LEXENERGIA!</a>
+            <p><small>Esta oferta expira quando você fechar esta janela</small></p>
+        </div>
+    </div>
+
+    <script>
+        // Simulate exit intent popup
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show popup when mouse moves towards the top of the page
+            document.addEventListener('mouseout', function(e) {
+                if (!e.relatedTarget && e.clientY < 20) {
+                    document.getElementById('exitPopup').style.display = 'flex';
+                }
+            });
+            
+            // Close popup functionality
+            document.getElementById('closePopup').addEventListener('click', function() {
+                document.getElementById('exitPopup').style.display = 'none';
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
